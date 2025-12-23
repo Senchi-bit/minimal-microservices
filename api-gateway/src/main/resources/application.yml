@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "http://localhost:3000,http://localhost:4200,http://127.0.0.1:5500"
+            allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+            allowed-headers: "*"
+            allow-credentials: true
+      routes:
+        - id: post-processing
+          uri: lb://post-processing-service
+          predicates:
+            - Path=/api/posts/**
+        - id: post-storage
+          uri: lb://post-storage-service
+          predicates:
+            - Path=/api/storage/posts/**
+        - id: like-service
+          uri: lb://like-service
+          predicates:
+            - Path=/api/likes/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
