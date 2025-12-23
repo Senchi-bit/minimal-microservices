@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  activemq:
+    image: apache/activemq-classic:5.18.3
+    container_name: social-network-activemq
+    ports:
+      - "61616:61616"  # JMS
+      - "8161:8161"    # Web Console
+    environment:
+      - ACTIVEMQ_ADMIN_LOGIN=admin
+      - ACTIVEMQ_ADMIN_PASSWORD=admin
+    volumes:
+      - ./activemq/data:/data
+      - ./activemq/log:/var/log/activemq
